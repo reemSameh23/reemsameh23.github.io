@@ -542,7 +542,7 @@ const setMedia=(url,isVid)=>{stage.querySelector(".hero-media")?.remove();const 
 if(HERO_VIDEO){setMedia(HERO_VIDEO,true);$(".upl").hidden=true;snd.hidden=true;snd.classList.remove("is-hint")}
 /* hero video: whiten the near-white backdrop so it melts into the page, and keep it looping */
 {const vv=stage.querySelector("video.hero-media");if(vv){vv.loop=true;const again=()=>{if(!document.hidden)vv.play().catch(()=>{})};vv.addEventListener("ended",()=>{vv.currentTime=0;again()});vv.addEventListener("pause",()=>setTimeout(again,200));document.addEventListener("visibilitychange",again);
-const cv=document.createElement("canvas");const gl=cv.getContext("webgl");if(gl){cv.className="hero-media";cv.style.objectFit="cover";vv.classList.remove("hero-media");vv.style.cssText="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none";stage.append(cv);
+const cv=document.createElement("canvas");const gl=cv.getContext("webgl");if(gl){cv.className="hero-media";cv.style.objectFit="contain";vv.classList.remove("hero-media");vv.style.cssText="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none";stage.append(cv);
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};const p=gl.createProgram();
 gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}"));
 gl.attachShader(p,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,u).rgb;float m=min(c.r,min(c.g,c.b));float k=smoothstep(.70,.83,m);gl_FragColor=vec4(mix(c,vec3(1.),k),1.);}"));
