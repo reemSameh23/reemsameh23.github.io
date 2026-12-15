@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@14.0.0/font/simple-icons.min.css">
 <style>
-:root{color-scheme:light;--paper:#f6f0ee;--ink:#2a1a2c;--ink-2:#4a3a4c;--mute:#8a7a83;--faint:#b8a6ae;--line:#2a1a2c1a;--accent:#b5657a;--ease:cubic-bezier(.16,1,.3,1);--gutter:clamp(18px,4vw,64px);--sans:"Inter Tight",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{color-scheme:light;--paper:#f6f0ee;--ink:#2a1a2c;--ink-2:#4a3a4c;--mute:#8a7a83;--faint:#b8a6ae;--line:#2a1a2c1a;--accent:#8c6baa;--ease:cubic-bezier(.16,1,.3,1);--gutter:clamp(18px,4vw,64px);--sans:"Inter Tight",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
 html{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -51,7 +51,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 header::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(var(--paper) 62%,rgba(246,240,238,0));opacity:0;transition:opacity .5s;pointer-events:none;z-index:-1}
 header.is-solid::before{opacity:1}
 .foot-row{padding:28px var(--gutter)!important}
-@media(max-width:600px){.pg-badge,.hm-card{display:none}.pg-doc{width:70%;left:15%}.pg-head{font-size:8px}.hm-panel{inset:10% 8%}.sc-chat{width:52%}.ct-grid{margin-top:36px}}
+@media(max-width:600px){.pg-head.mk{font-size:8px;letter-spacing:.04em}.pg-badge,.hm-card{display:none}.pg-doc{width:70%;left:15%}.pg-head{font-size:8px}.hm-panel{inset:10% 8%}.sc-chat{width:52%}.ct-grid{margin-top:36px}}
 </style>
 </head>
 <body>
@@ -173,9 +173,9 @@ header nav{display:flex;align-items:center;justify-content:space-between;height:
 .idc-band{display:flex;align-items:center;gap:10px;padding:30px 18px 10px;background:var(--ink);color:#fff}
 .idc-logo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--ink);font-size:11px;font-weight:800;letter-spacing:-.04em}
 .idc-org{display:flex;flex-direction:column;line-height:1.2}.idc-org b{font-size:13px;letter-spacing:.14em}.idc-org span{font-size:10.5px;opacity:.6}
-.idc-photo{position:relative;isolation:isolate;margin:16px auto 0;width:128px;height:156px;padding:4px;border-radius:18px;background:linear-gradient(160deg,#2a1a2c,#7b4c6e 60%,#e2b9c0);box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
+.idc-photo{position:relative;isolation:isolate;margin:16px auto 0;width:128px;height:156px;padding:4px;border-radius:18px;background:linear-gradient(160deg,#2a1a2c,#7b4c6e 60%,#dcd0e8);box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
 .idc-photo::before{content:"";position:absolute;inset:-14px;border-radius:28px;z-index:-1;background:radial-gradient(closest-side,rgba(42,26,44,.1),transparent)}
-.idc-photo-in{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#fff;font-size:40px;font-weight:800;letter-spacing:-.05em;color:#e2b9c0}
+.idc-photo-in{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#fff;font-size:40px;font-weight:800;letter-spacing:-.05em;color:#dcd0e8}
 .idc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .8s var(--ease)}.idc:hover .idc-photo img{transform:scale(1.06)}
 .idc-name{margin-top:12px;text-align:center;font-size:18px;font-weight:800;letter-spacing:-.01em}.idc-role{text-align:center;font-size:12.5px;color:var(--mute);margin-top:2px}
 .idc-rows{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 16px 0;padding-top:12px;border-top:1px dashed rgba(42,26,44,.18)}
@@ -219,7 +219,7 @@ header nav{display:flex;align-items:center;justify-content:space-between;height:
         </div>
       </div>
     </div>
-    <p class="idc-hint">Hover the card to turn it over</p>
+    <p class="idc-hint">Tap or hover the card to turn it over</p>
   </div>
   <div class="ab-right"><div class="eyebrow">Quick facts</div><dl class="facts" id="facts"></dl><div class="ab-quote serif">“From the database to the last pixel.”</div></div>
 </div></section>
@@ -431,7 +431,7 @@ const ME={
 const HERO_PHOTO="hero.jpg", ID_PHOTO="id.jpg";
 const HERO_VIDEO="hero.mp4";
 /* families: name, tile colour, text colour */
-const FAM=[["Languages","#2a1a2c","#fff"],["Frontend","#4e2f4f","#fff"],["Backend","#7b4c6e","#fff"],["Platforms","#b5657a","#fff"],["AI & ML","#e2b9c0","#2a1a2c"],["Core","#ffffff","#2a1a2c"]];
+const FAM=[["Languages","#2a1a2c","#fff"],["Frontend","#4e2f4f","#fff"],["Backend","#7b4c6e","#fff"],["Platforms","#8c6baa","#fff"],["AI & ML","#dcd0e8","#2a1a2c"],["Core","#ffffff","#2a1a2c"]];
 /* symbol, name, family index, icon class (empty = none) */
 const SK=[["Ph","PHP",0,"devicon-php-plain colored"],["Js","JavaScript",0,"devicon-javascript-plain colored"],["Py","Python",0,"devicon-python-plain colored"],
 ["Ht","HTML",1,"devicon-html5-plain colored"],["Cs","CSS",1,"devicon-css3-plain colored"],["Jq","jQuery",1,"devicon-jquery-plain colored"],["Md","Mobile Design",1,""],
@@ -509,7 +509,7 @@ const openP=p=>panels.forEach(x=>{x.classList.toggle("is-open",x===p);x.querySel
 const canHover=matchMedia("(hover:hover)").matches;
 panels.forEach(p=>{if(canHover)p.addEventListener("mouseenter",()=>openP(p));p.querySelector(".acc-spine").addEventListener("click",()=>openP(p))});
 /* stylist outfit cycle */
-const pal=[["#2a1a2c","#7b4c6e","#ffffff","#2a1a2c"],["#7b4c6e","#2a1a2c","#e2b9c0","#4e2f4f"],["#ffffff","#4e2f4f","#2a1a2c","#7b4c6e"]];let pi=0;
+const pal=[["#2a1a2c","#7b4c6e","#ffffff","#2a1a2c"],["#7b4c6e","#2a1a2c","#dcd0e8","#4e2f4f"],["#ffffff","#4e2f4f","#2a1a2c","#7b4c6e"]];let pi=0;
 if(!rm)setInterval(()=>{pi=(pi+1)%3;$$(".scp").forEach((p,i)=>p.setAttribute("fill",pal[pi][i]));$$("#scDots span").forEach((d,i)=>d.classList.toggle("on",i===pi))},2600);
 
 /* certs */
